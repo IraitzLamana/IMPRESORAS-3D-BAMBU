@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Artículos · Capa Uno</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#EEF1F4; --surface:#FFFFFF; --ink:#14202B; --muted:#55636F; --line:#D3DAE1;
+  --accent:#2B50E6; --pla:#F5C518;
+  --head:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --body:"IBM Plex Sans","Helvetica Neue",Arial,sans-serif;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0F1720;--surface:#17222D;--ink:#E8EEF3;--muted:#9AA9B6;--line:#2B3947;--accent:#7C98FF;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#0F1720;--surface:#17222D;--ink:#E8EEF3;--muted:#9AA9B6;--line:#2B3947;--accent:#7C98FF;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.7 var(--body)}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:720px;margin:0 auto;padding:0 1.25rem}
+h1,h2,h3{font-family:var(--head);line-height:1.1;letter-spacing:-.02em;margin:0}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:1.1rem 0;gap:1rem;flex-wrap:wrap}
+.logo{font:800 1.3rem var(--head);text-decoration:none;color:var(--ink)}
+.back{font-weight:500;text-decoration:none}
+.view{display:none;padding:2rem 0 4rem}
+.view.on{display:block}
+h1{font-size:clamp(2rem,5vw,3rem);font-weight:800;margin-bottom:.8rem}
+.meta{color:var(--muted);margin:0 0 1.6rem;font-size:.95rem}
+.tag{display:inline-block;font-size:.85rem;font-weight:500;background:var(--pla);color:#14202B;padding:.1rem .6rem;border-radius:6px;margin-bottom:.8rem}
+article h2{font-size:1.5rem;margin:2rem 0 .6rem}
+article p,article li{max-width:65ch}
+article ol,article ul{padding-left:1.3rem}
+article li{margin-bottom:.5rem}
+.tip{background:var(--surface);border-left:4px solid var(--pla);border-radius:0 10px 10px 0;padding:.9rem 1.2rem;margin:1.5rem 0}
+.list{display:grid;gap:1rem;margin-top:1.8rem}
+.item{display:block;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1.3rem;text-decoration:none;color:var(--ink)}
+.item:hover{border-color:var(--accent)}
+.item h2{font-size:1.3rem;margin:.2rem 0 .4rem}
+.item p{margin:0;color:var(--muted)}
+table{border-collapse:collapse;width:100%;margin:1rem 0;background:var(--surface);border:1px solid var(--line)}
+th,td{text-align:left;padding:.6rem .8rem;border-bottom:1px solid var(--line);font-size:.97rem}
+th{font-family:var(--head)}
+.scroll{overflow-x:auto}
+.scroll table{min-width:480px}
+.nav{display:flex;justify-content:space-between;gap:1rem;margin-top:2.5rem;padding-top:1.2rem;border-top:1px solid var(--line);font-weight:500}
+footer{border-top:1px solid var(--line);padding:1.5rem 0 2.5rem;color:var(--muted);font-size:.92rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a class="logo" href="#inicio">Capa Uno</a>
+  <a class="back" href="index.html">Volver a la web principal</a>
+</header>
+
+<main>
+<section class="view on" id="v-inicio">
+  <h1>Artículos</h1>
+  <p class="meta">Guías completas para imprimir en 3D con menos errores y menos filamento tirado.</p>
+  <div class="list">
+    <a class="item" href="#nivelar-cama"><span class="tag">Principiantes</span><h2>Cómo nivelar la cama paso a paso</h2><p>El método del folio y cómo ajustar la altura de la primera capa.</p></a>
+    <a class="item" href="#filamento"><span class="tag">Principiantes</span><h2>PLA, PETG o ABS: qué filamento elegir</h2><p>Temperaturas, ventajas y cuándo usar cada material.</p></a>
+    <a class="item" href="#slicer"><span class="tag">Software</span><h2>Primeros ajustes en Cura y PrusaSlicer</h2><p>Los parámetros que más influyen en la calidad.</p></a>
+    <a class="item" href="#boquilla"><span class="tag">Mantenimiento</span><h2>Limpiar y cambiar una boquilla obstruida</h2><p>Cómo reconocer el problema y resolverlo sin dañar el hotend.</p></a>
+    <a class="item" href="#tipos-filamento"><span class="tag">Materiales</span><h2>Tipos de filamento y cuáles son flexibles</h2><p>De los rígidos (PLA, PETG, ABS) a los flexibles (TPU, TPE) y los técnicos.</p></a>
+  </div>
+</section>
+
+<section class="view" id="v-nivelar-cama"><article>
+  <span class="tag">Principiantes</span>
+  <h1>Cómo nivelar la cama paso a paso</h1>
+  <p class="meta">8 min de lectura</p>
+  <p>Una cama mal nivelada es la causa número uno de primeras capas que no se pegan. Nivelar es dejar la distancia entre la boquilla y la cama igual en toda la superficie.</p>
+  <h2>Qué necesitas</h2>
+  <ul><li>Un folio normal (unos 0,1 mm de grosor) o una galga.</li><li>Alcohol isopropílico y un paño.</li></ul>
+  <h2>Pasos</h2>
+  <ol>
+    <li>Limpia la cama con alcohol isopropílico. La grasa de los dedos arruina la adherencia.</li>
+    <li>Precalienta cama y boquilla a la temperatura del material (por ejemplo, 60 °C y 200 °C para PLA). Las piezas se dilatan al calentarse, así que nivelar en frío da resultados falsos.</li>
+    <li>Lleva el cabezal a la posición de origen (home) y desactiva los motores para moverlo con la mano.</li>
+    <li>Coloca el folio bajo la boquilla en una esquina y ajusta la rueda hasta notar un roce suave al deslizarlo.</li>
+    <li>Repite en las otras tres esquinas y vuelve a empezar: ajustar una esquina altera las demás. Suelen hacer falta dos o tres vueltas.</li>
+    <li>Imprime un cuadrado de prueba de una sola capa y afina la altura del eje Z.</li>
+  </ol>
+  <h2>Cómo saber si la primera capa es buena</h2>
+  <p>Las líneas deben quedar ligeramente aplastadas y unidas entre sí, sin huecos. Si ves hilos redondos y separados, la boquilla está demasiado alta. Si el filamento sale arrugado o la boquilla raspa, está demasiado baja.</p>
+  <div class="tip">Si tu impresora tiene nivelación automática, sigue siendo necesario ajustar el desfase del eje Z (Z offset) para que la primera capa quede bien.</div>
+  <div class="nav"><a href="#inicio">Todos los artículos</a><a href="#filamento">Siguiente: filamento</a></div>
+</article></section>
+
+<section class="view" id="v-filamento"><article>
+  <span class="tag">Principiantes</span>
+  <h1>PLA, PETG o ABS: qué filamento elegir</h1>
+  <p class="meta">6 min de lectura</p>
+  <p>Los tres materiales más comunes se comportan de forma muy distinta. Elegir bien depende de qué vas a hacer con la pieza y de lo que permita tu impresora.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Material</th><th>Boquilla</th><th>Cama</th><th>Resistencia al calor</th></tr></thead>
+    <tbody>
+      <tr><td>PLA</td><td>190–220 °C</td><td>50–60 °C</td><td>Baja (se deforma sobre 55–60 °C)</td></tr>
+      <tr><td>PETG</td><td>230–250 °C</td><td>70–80 °C</td><td>Media</td></tr>
+      <tr><td>ABS</td><td>230–250 °C</td><td>90–110 °C</td><td>Alta</td></tr>
+    </tbody>
+  </table></div>
+  <p>Son valores orientativos: consulta siempre la etiqueta de tu bobina.</p>
+  <h2>PLA</h2>
+  <p>Es el más fácil: casi no se deforma y imprime bien en cualquier máquina. Es rígido y algo frágil, y no aguanta el calor, así que no lo dejes en un coche al sol.</p>
+  <h2>PETG</h2>
+  <p>Más resistente y flexible que el PLA, y aguanta mejor la humedad y la temperatura. Tiende a dejar hilos y se pega mucho a la cama, por lo que conviene ajustar la retracción.</p>
+  <h2>ABS</h2>
+  <p>Soporta el calor y los golpes, pero se deforma al enfriarse y necesita un recinto cerrado. Libera vapores, así que imprime en un espacio ventilado.</p>
+  <div class="tip">Si estás empezando, usa PLA. Pasa a PETG cuando necesites resistencia y deja el ABS para cuando tengas recinto.</div>
+  <div class="nav"><a href="#nivelar-cama">Anterior: nivelar la cama</a><a href="#slicer">Siguiente: slicer</a></div>
+</article></section>
+
+<section class="view" id="v-slicer"><article>
+  <span class="tag">Software</span>
+  <h1>Primeros ajustes en Cura y PrusaSlicer</h1>
+  <p class="meta">10 min de lectura</p>
+  <p>El slicer convierte tu modelo en las instrucciones que sigue la impresora. Estos son los ajustes que más cambian el resultado; los nombres son casi idénticos en Cura y PrusaSlicer.</p>
+  <h2>Altura de capa</h2>
+  <p>Con una boquilla de 0,4 mm, 0,2 mm es un buen equilibrio. Capas más finas mejoran el detalle, pero alargan mucho el tiempo de impresión.</p>
+  <h2>Relleno y perímetros</h2>
+  <p>Un relleno del 15 al 20 % basta para piezas decorativas. Para piezas que soportan carga, la resistencia depende más de los perímetros (paredes): usa 3 o más.</p>
+  <h2>Velocidad</h2>
+  <p>Empieza con velocidades moderadas, en torno a 50 mm/s, y sube poco a poco. La calidad baja antes de lo que parece al ir rápido.</p>
+  <h2>Soportes y adhesión</h2>
+  <p>Activa los soportes solo cuando haya voladizos de más de unos 45°. Si la pieza tiene poca base, añade un borde (brim) para que no se despegue.</p>
+  <div class="tip">Cambia un solo parámetro cada vez. Si modificas varios a la vez no sabrás cuál ha mejorado o empeorado la pieza.</div>
+  <div class="nav"><a href="#filamento">Anterior: filamento</a><a href="#boquilla">Siguiente: boquilla</a></div>
+</article></section>
+
+<section class="view" id="v-boquilla"><article>
+  <span class="tag">Mantenimiento</span>
+  <h1>Limpiar y cambiar una boquilla obstruida</h1>
+  <p class="meta">7 min de lectura</p>
+  <p>Una boquilla sucia o parcialmente atascada provoca capas con huecos, extrusión irregular o ruidos en el extrusor.</p>
+  <h2>Síntomas</h2>
+  <ul><li>El filamento sale fino, torcido o a intervalos.</li><li>El extrusor hace un “clic” y salta.</li><li>Las piezas tienen zonas con falta de material.</li></ul>
+  <h2>Limpieza con “cold pull”</h2>
+  <ol>
+    <li>Calienta la boquilla a la temperatura del material y empuja filamento a mano.</li>
+    <li>Baja la temperatura a unos 90 °C (para PLA) y espera a que se enfríe.</li>
+    <li>Tira del filamento con fuerza y de forma continua. Saldrá con restos adheridos.</li>
+    <li>Repite hasta que el filamento salga limpio.</li>
+  </ol>
+  <p>También puedes desatascarla con una aguja del diámetro de la boquilla (0,4 mm) con la boquilla caliente.</p>
+  <h2>Cambiar la boquilla</h2>
+  <ol>
+    <li>Calienta el hotend y extrae el filamento.</li>
+    <li>Sujeta el bloque calefactor con una llave y desenrosca la boquilla con otra.</li>
+    <li>Enrosca la nueva y apriétala con el hotend caliente para que cierre bien.</li>
+  </ol>
+  <div class="tip">Cuidado con las quemaduras: el hotend alcanza más de 200 °C. Usa herramientas y no toques el bloque calefactor con la mano.</div>
+  <div class="nav"><a href="#slicer">Anterior: slicer</a><a href="#inicio">Todos los artículos</a></div>
+</article></section>
+<section class="view" id="v-tipos-filamento"><article>
+  <span class="tag">Materiales</span>
+  <h1>Tipos de filamento y cuáles son flexibles</h1>
+  <p class="meta">9 min de lectura</p>
+  <p>El filamento es el material con el que imprime tu impresora. Cada tipo tiene propiedades distintas: unos son rígidos y fáciles, otros flexibles o preparados para soportar calor y desgaste. Las temperaturas de esta guía son orientativas: consulta siempre la etiqueta de tu bobina.</p>
+  <h2>Filamentos rígidos</h2>
+  <ul>
+    <li><strong>PLA:</strong> el más fácil y el más usado. Imprime a unos 190–220 °C, apenas se deforma y vale para casi todo, pero no soporta el calor.</li>
+    <li><strong>PETG:</strong> más resistente que el PLA y con algo de flexibilidad. Imprime a unos 230–250 °C y tiende a dejar hilos.</li>
+    <li><strong>ABS:</strong> aguanta el calor y los golpes, pero necesita recinto cerrado y ventilación porque se deforma y desprende vapores.</li>
+    <li><strong>ASA:</strong> parecido al ABS, pero resiste mejor el sol y la intemperie. Es buena opción para piezas de exterior.</li>
+    <li><strong>Policarbonato (PC):</strong> muy resistente y tolerante al calor, aunque exige temperaturas altas (en torno a 260–310 °C) y una máquina preparada.</li>
+  </ul>
+  <h2>Filamentos flexibles</h2>
+  <p>Sí, existen filamentos flexibles. Se doblan, se estiran y recuperan su forma, y sirven para fundas, juntas, suelas, ruedas o piezas que absorban impactos.</p>
+  <ul>
+    <li><strong>TPU:</strong> el flexible más extendido. Es un elastómero termoplástico, resistente al desgaste y a la abrasión. Se vende con distintas durezas, medidas en escala Shore A: la de 95A es la más común y la más fácil de imprimir, y las de 90A o 85A son más blandas.</li>
+    <li><strong>TPE:</strong> una familia más amplia de elastómeros. Suele ser más blando y elástico que el TPU, pero también más difícil de imprimir. A veces el nombre se usa de forma genérica para cualquier filamento flexible.</li>
+    <li><strong>PLA flexible:</strong> mezclas de PLA con otros polímeros que lo hacen algo flexible. Son más fáciles de imprimir, pero menos elásticos que el TPU.</li>
+  </ul>
+  <h2>Cómo imprimir flexibles</h2>
+  <ol>
+    <li>Usa una velocidad baja (por ejemplo, 20–30 mm/s). Si vas rápido, el filamento se comprime y se atasca.</li>
+    <li>Reduce la retracción al mínimo o desactívala, porque el material es elástico.</li>
+    <li>Una impresora con extrusor directo (direct drive) lo hace mucho más fácil que una con sistema Bowden.</li>
+    <li>Mantén la bobina seca: el TPU absorbe humedad y deja burbujas y hilos.</li>
+  </ol>
+  <div class="tip">Empieza con un TPU de 95A. Cuanto más blando es un filamento, más difícil resulta imprimirlo.</div>
+  <h2>Filamentos técnicos y especiales</h2>
+  <ul>
+    <li><strong>Nailon (PA):</strong> muy resistente al desgaste, útil para engranajes y piezas móviles. Absorbe mucha humedad y es algo flexible en piezas finas.</li>
+    <li><strong>Con fibra de carbono (PLA-CF, PETG-CF, PA-CF):</strong> más rígidos y ligeros. Son abrasivos, así que necesitan una boquilla de acero endurecido.</li>
+    <li><strong>PVA:</strong> se disuelve en agua y se usa para soportes de piezas complejas.</li>
+    <li><strong>Decorativos (silk, madera, metal):</strong> mezclas con acabados especiales pensadas para figuras y objetos de exposición.</li>
+  </ul>
+  <h2>Guía rápida para elegir</h2>
+  <ul><li>Primeras piezas y decoración: PLA.</li><li>Piezas resistentes o que se mojan: PETG.</li><li>Calor o exterior: ASA o ABS, con recinto cerrado.</li><li>Piezas que se doblan o amortiguan golpes: TPU.</li></ul>
+  <div class="nav"><a href="#boquilla">Anterior: boquilla</a><a href="#inicio">Todos los artículos</a></div>
+</article></section>
+</main>
+</div>
+<footer><div class="wrap">Capa Uno · Guías de impresión 3D en español.</div></footer>
+
+<script>
+(function(){
+  var ids=['inicio','nivelar-cama','filamento','slicer','boquilla','tipos-filamento'];
+  function show(){
+    var h=(location.hash||'').replace('#','');
+    if(ids.indexOf(h)<0)h='inicio';
+    ids.forEach(function(i){document.getElementById('v-'+i).classList.toggle('on',i===h)});
+    var t={inicio:'Artículos','nivelar-cama':'Cómo nivelar la cama','filamento':'PLA, PETG o ABS',slicer:'Ajustes del slicer',boquilla:'Limpiar la boquilla','tipos-filamento':'Tipos de filamento'};
+    document.title=t[h]+' · Capa Uno';
+    window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange',show);
+  show();
+})();
+</script>
+</body>
+</html>

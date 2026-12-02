@@ -1,0 +1,8 @@
+Guarda aquí tus fotos (JPG, proporción 4:3, unos 1200 x 900 px) con estos nombres:
+a1-mini.jpg
+p1s.jpg
+p2s.jpg
+ender-3-v3-se.jpg
+centauri-carbon.jpg
+prusa-mk4s.jpg
+Si una foto no existe, la web muestra una ilustración en su lugar.

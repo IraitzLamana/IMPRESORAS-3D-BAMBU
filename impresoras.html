@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Impresoras más usadas · Capa Uno</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#EEF1F4; --surface:#FFFFFF; --ink:#14202B; --muted:#55636F; --line:#D3DAE1;
+  --accent:#2B50E6; --accent-ink:#FFFFFF; --pla:#F5C518; --good:#1E8E5A; --bad:#B8472E;
+  --head:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --body:"IBM Plex Sans","Helvetica Neue",Arial,sans-serif;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0F1720;--surface:#17222D;--ink:#E8EEF3;--muted:#9AA9B6;--line:#2B3947;--accent:#7C98FF;--accent-ink:#0F1720;--good:#4CC38A;--bad:#F0866B;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#0F1720;--surface:#17222D;--ink:#E8EEF3;--muted:#9AA9B6;--line:#2B3947;--accent:#7C98FF;--accent-ink:#0F1720;--good:#4CC38A;--bad:#F0866B;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 var(--body)}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:960px;margin:0 auto;padding:0 1.25rem}
+h1,h2,h3{font-family:var(--head);line-height:1.1;letter-spacing:-.02em;margin:0}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:1.1rem 0;gap:1rem;flex-wrap:wrap}
+.logo{font:800 1.3rem var(--head);text-decoration:none;color:var(--ink)}
+.links{display:flex;gap:1.3rem;font-weight:500}
+.links a{text-decoration:none}
+.view{display:none;padding:1.5rem 0 4rem}
+.view.on{display:block}
+h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:800;margin-bottom:.7rem}
+.lead{color:var(--muted);max-width:40rem;margin:0 0 2rem}
+.tag{display:inline-block;font-size:.85rem;font-weight:500;background:var(--pla);color:#14202B;padding:.1rem .6rem;border-radius:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.25rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-decoration:none;color:var(--ink);display:flex;flex-direction:column}
+.card:hover{border-color:var(--accent)}
+.card .txt{padding:1.1rem 1.3rem 1.3rem;display:flex;flex-direction:column;gap:.4rem}
+.card h2{font-size:1.3rem}
+.card p{margin:0;color:var(--muted);font-size:.97rem}
+.fig{position:relative;background:var(--bg);aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--line)}
+.fig svg{width:72%;height:auto}
+.fig img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.detail{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start}
+.detail .fig{border:1px solid var(--line);border-radius:14px}
+.sum{font-size:1.12rem;margin:.8rem 0 1.2rem}
+table{border-collapse:collapse;width:100%;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+th,td{text-align:left;padding:.6rem .9rem;border-bottom:1px solid var(--line);font-size:.97rem;vertical-align:top}
+th{font-family:var(--head);font-weight:700;width:42%;color:var(--muted)}
+tr:last-child th,tr:last-child td{border-bottom:0}
+.pc{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin:2rem 0}
+.pc>div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1.2rem 1.4rem}
+.pc h3{font-size:1.15rem;margin-bottom:.6rem}
+.pc ul{margin:0;padding-left:1.2rem}
+.pc li{margin-bottom:.4rem}
+.pros h3{color:var(--good)} .cons h3{color:var(--bad)}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-ink);font-weight:500;text-decoration:none;padding:.8rem 1.4rem;border-radius:999px}
+.note{font-size:.92rem;color:var(--muted)}
+.price{margin:.2rem 0 1rem;font-size:1.3rem}
+.price span{font-size:.9rem;color:var(--muted);font-weight:400}
+.card .pr{color:var(--ink);font-weight:500}
+.nav{display:flex;justify-content:space-between;gap:1rem;margin-top:2.5rem;padding-top:1.2rem;border-top:1px solid var(--line);font-weight:500;flex-wrap:wrap}
+footer{border-top:1px solid var(--line);padding:1.5rem 0 2.5rem;color:var(--muted);font-size:.92rem}
+@media (max-width:720px){.detail,.pc{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a class="logo" href="#inicio">Capa Uno</a>
+  <div class="links">
+    <a href="index.html">Web principal</a>
+    <a href="articulos.html">Artículos</a>
+  </div>
+</header>
+<main id="app"></main>
+</div>
+<footer><div class="wrap">Capa Uno · Revisado en diciembre de 2026. Las especificaciones pueden cambiar: confírmalas en la web del fabricante. Algunos enlaces son de afiliación.</div></footer>
+
+<script>
+/* Para añadir fotos reales: crea una carpeta "img" junto a este archivo y guarda cada foto con el id del modelo, por ejemplo img/a1-mini.jpg. Si no existe, se muestra la ilustración. */
+var P=[
+{id:'a1-mini',name:'Bambu Lab A1 mini',tag:'Para empezar',t:'open',c:'#2B50E6',price:'Desde 199 € (combo con AMS lite: 319 €)',store:'Bambu Lab',url:'https://eu.store.bambulab.com/es/products/a1-mini',
+ sum:'Una impresora pequeña, rápida y casi lista para usar. Es la opción más habitual para quien da sus primeros pasos y tiene poco espacio.',
+ specs:[['Volumen','180 × 180 × 180 mm'],['Tipo','Abierta'],['Nivelación automática','Sí'],['Multicolor','Con AMS lite (versión combo)'],['Materiales','PLA, PETG, TPU']],
+ pros:['Muy fácil de poner en marcha','Rápida y relativamente silenciosa','Ocupa poco espacio'],
+ cons:['Volumen de impresión reducido','Sin cámara cerrada: no es apta para ABS'],
+ who:'Principiantes, regalos y escritorios pequeños.'},
+{id:'p1s',name:'Bambu Lab P1S',tag:'Cerrada y rápida',t:'closed',c:'#2B50E6',price:'Desde 499 €',store:'Bambu Lab',url:'https://eu.store.bambulab.com/es/products/p1s',
+ sum:'Una de las impresoras más extendidas. Su cámara cerrada permite imprimir materiales más exigentes y mantiene una temperatura estable.',
+ specs:[['Volumen','256 × 256 × 256 mm'],['Tipo','Cerrada, CoreXY'],['Nivelación automática','Sí'],['Multicolor','Con AMS'],['Materiales','PLA, PETG, TPU, ABS, ASA']],
+ pros:['Cámara cerrada para ABS y ASA','Rápida y con mucha comunidad','Compatible con el sistema AMS'],
+ cons:['Ha sido sustituida por la P2S','Más grande y más cara que la A1 mini'],
+ who:'Quien quiere una máquina fiable y versátil para uso doméstico o pequeños negocios.'},
+{id:'p2s',name:'Bambu Lab P2S',tag:'Gama media actual',t:'closed',c:'#2B50E6',price:'Desde 519 € (combo con AMS 2 Pro: 749 €)',store:'Bambu Lab',url:'https://eu.store.bambulab.com/en/products/p2s',
+ sum:'La sucesora de la P1S. Añade mejoras de rendimiento y de uso, entre ellas una cámara con supervisión mediante inteligencia artificial.',
+ specs:[['Volumen','256 × 256 × 256 mm'],['Tipo','Cerrada, CoreXY'],['Supervisión','Cámara con IA'],['Multicolor','Con AMS 2 Pro (versión combo)'],['Materiales','PLA, PETG, TPU, ABS, ASA, PC, PA']],
+ pros:['Supervisa los trabajos de forma más activa','Evolución de un modelo muy probado'],
+ cons:['Cuesta más que la P1S'],
+ who:'Quien quiere la opción más reciente de la gama media.'},
+{id:'ender-3-v3-se',name:'Creality Ender-3 V3 SE',tag:'Presupuesto ajustado',t:'open',c:'#14202B',price:'Unos 170–240 €',store:'Creality',url:'https://store.creality.com/es/collections/ender-series-3d-printer',
+ sum:'Heredera de la serie Ender-3, una de las más populares del mundo. Es económica y tiene una comunidad enorme que facilita encontrar ayuda y mejoras.',
+ specs:[['Volumen','220 × 220 × 250 mm'],['Tipo','Abierta'],['Nivelación automática','Sí (CR Touch)'],['Extrusor','Directo (Sprite)'],['Materiales','PLA, PETG, TPU']],
+ pros:['Muy económica','Gran comunidad y piezas de mejora','Extrusor directo y nivelación automática'],
+ cons:['Puede requerir más ajustes que una Bambu Lab','Sin cámara cerrada'],
+ who:'Quien empieza con presupuesto limitado y no le importa trastear.'},
+{id:'centauri-carbon',name:'Elegoo Centauri Carbon',tag:'Calidad-precio',t:'closed',c:'#2B50E6',price:'Centauri Carbon 2 desde 349 €',store:'Elegoo',url:'https://eu.elegoo.com/products/centauri-carbon-2',
+ sum:'Una máquina compacta, cerrada y de calentamiento rápido que compite en precio con modelos de gama inferior.',
+ specs:[['Volumen','256 × 256 × 256 mm'],['Tipo','Cerrada, CoreXY'],['Multicolor','Según la versión (la Centauri Carbon 2 admite 4 colores con CANVAS)'],['Materiales','PLA, PETG, TPU, ABS, ASA, PC, nailon y fibra de carbono']],
+ pros:['Cerrada a un precio contenido','Se calienta rápido'],
+ cons:['Menos accesorios que el ecosistema de Bambu Lab'],
+ who:'Quien busca una cerrada barata sin renunciar a velocidad.'},
+{id:'prusa-mk4s',name:'Prusa MK4S',tag:'Fiabilidad',t:'open',c:'#14202B',price:'Kit desde unos 680 €',store:'Prusa',url:'https://www.prusa3d.com/es/producto/kit-de-impresora-3d-original-prusa-mk4s/',
+ sum:'Muy valorada por los aficionados exigentes. Destaca por su durabilidad, su soporte técnico y las piezas de repuesto disponibles.',
+ specs:[['Volumen','250 × 210 × 220 mm'],['Tipo','Abierta'],['Nivelación automática','Sí'],['Multicolor','Opcional (módulo MMU3)'],['Fabricante','Prusa Research (Chequia)']],
+ pros:['Muy duradera y fácil de reparar','Soporte y comunidad de calidad','Fabricación europea'],
+ cons:['Cuesta más que otras de tamaño similar','Menos automatizada que las Bambu Lab'],
+ who:'Quien valora la durabilidad y el soporte a largo plazo.'}
+];
+function art(t,c){
+  var f='<rect x="30" y="196" width="180" height="10" rx="3" fill="'+c+'" opacity=".25"/>';
+  if(t==='closed'){
+    return '<svg viewBox="0 0 240 220" aria-hidden="true"><rect x="40" y="30" width="160" height="166" rx="10" fill="none" stroke="'+c+'" stroke-width="5"/><rect x="48" y="38" width="144" height="150" rx="6" fill="'+c+'" opacity=".08"/><rect x="62" y="64" width="116" height="8" rx="3" fill="'+c+'"/><rect x="108" y="72" width="24" height="16" rx="3" fill="#F5C518"/><rect x="70" y="170" width="100" height="8" rx="2" fill="'+c+'" opacity=".5"/>'+f+'</svg>';
+  }
+  return '<svg viewBox="0 0 240 220" aria-hidden="true"><rect x="52" y="30" width="8" height="160" rx="2" fill="'+c+'"/><rect x="180" y="30" width="8" height="160" rx="2" fill="'+c+'"/><rect x="48" y="26" width="144" height="8" rx="3" fill="'+c+'"/><rect x="60" y="82" width="120" height="8" rx="3" fill="'+c+'"/><rect x="108" y="90" width="24" height="16" rx="3" fill="#F5C518"/><rect x="62" y="170" width="116" height="10" rx="3" fill="'+c+'" opacity=".5"/>'+f+'</svg>';
+}
+function fig(p){return '<div class="fig">'+art(p.t,p.c)+'<img src="img/'+p.id+'.jpg" alt="'+p.name+'" onerror="this.remove()"></div>'}
+function list(a){return a.map(function(x){return '<li>'+x+'</li>'}).join('')}
+var h='<section class="view on" id="v-inicio"><h1>Las impresoras más usadas</h1><p class="lead">Ficha de cada modelo con sus especificaciones, ventajas y para quién es. Las imágenes son ilustraciones orientativas. Los precios son orientativos, con IVA, consultados en diciembre de 2026: cambian con frecuencia, así que confírmalos en la tienda.</p><div class="grid">';
+P.forEach(function(p){h+='<a class="card" href="#'+p.id+'">'+fig(p)+'<div class="txt"><span class="tag">'+p.tag+'</span><h2>'+p.name+'</h2><p>'+p.who+'</p><p class="pr">'+p.price+'</p></div></a>'});
+h+='</div></section>';
+P.forEach(function(p,i){
+  var a=P[(i+P.length-1)%P.length],b=P[(i+1)%P.length];
+  h+='<section class="view" id="v-'+p.id+'"><article><div class="detail">'+fig(p)+'<div><span class="tag">'+p.tag+'</span><h1>'+p.name+'</h1><p class="sum">'+p.sum+'</p><table>'+p.specs.map(function(s){return '<tr><th>'+s[0]+'</th><td>'+s[1]+'</td></tr>'}).join('')+'</table></div></div>'
+  +'<div class="pc"><div class="pros"><h3>Ventajas</h3><ul>'+list(p.pros)+'</ul></div><div class="cons"><h3>A tener en cuenta</h3><ul>'+list(p.cons)+'</ul></div></div>'
+  +'<p><strong>Para quién es:</strong> '+p.who+'</p><p class="price"><strong>'+p.price+'</strong> <span>Precio orientativo con IVA, diciembre de 2026</span></p><p><a class="btn" href="'+p.url+'" target="_blank" rel="noopener sponsored">Comprar en '+p.store+'</a></p><p class="note">Los precios y las ofertas cambian a menudo: confírmalos en la tienda antes de comprar.</p>'
+  +'<div class="nav"><a href="#'+a.id+'">Anterior: '+a.name+'</a><a href="#inicio">Todas las impresoras</a><a href="#'+b.id+'">Siguiente: '+b.name+'</a></div></article></section>';
+});
+document.getElementById('app').innerHTML=h;
+function show(){
+  var id=(location.hash||'').replace('#','');
+  var ok=P.some(function(p){return p.id===id});
+  if(!ok)id='inicio';
+  document.querySelectorAll('.view').forEach(function(v){v.classList.toggle('on',v.id==='v-'+id)});
+  var p=P.filter(function(x){return x.id===id})[0];
+  document.title=(p?p.name:'Impresoras más usadas')+' · Capa Uno';
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',show);
+show();
+</script>
+</body>
+</html>
