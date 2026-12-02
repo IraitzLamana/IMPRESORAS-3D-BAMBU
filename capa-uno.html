@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Inicio</title>
+<meta name="description" content="Guías en español para imprimir en 3D sin frustraciones: calibración, problemas comunes, filamentos y comparativas de impresoras.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#EEF1F4; --surface:#FFFFFF; --ink:#14202B; --muted:#55636F; --line:#D3DAE1;
+  --accent:#2B50E6; --pla:#F5C518; --hero:#2B50E6;
+  --head:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --body:"IBM Plex Sans","Helvetica Neue",Arial,sans-serif;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0F1720;--surface:#17222D;--ink:#E8EEF3;--muted:#9AA9B6;--line:#2B3947;--accent:#7C98FF;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#0F1720;--surface:#17222D;--ink:#E8EEF3;--muted:#9AA9B6;--line:#2B3947;--accent:#7C98FF;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 var(--body)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--pla);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 1.25rem}
+h1,h2,h3{font-family:var(--head);line-height:1.04;margin:0;letter-spacing:-.03em}
+.hero{background:var(--hero);color:#fff;overflow:hidden}
+.hero .bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:1.2rem 0}
+.hero nav{display:flex;gap:1.1rem;flex-wrap:wrap;font-weight:500;font-size:.95rem}
+.hero nav a{color:#fff;text-decoration:none;opacity:.85;padding:.15rem 0;border-bottom:2px solid transparent}
+.hero nav a:hover{opacity:1}
+.hero nav a[aria-current]{opacity:1;border-bottom-color:#F5C518}
+footer .autor{color:var(--ink);font-size:1rem;margin:0 0 .6rem}
+.logo{font:800 1.5rem var(--head);text-decoration:none;letter-spacing:-.03em;display:flex;align-items:center;gap:.55rem}
+.logo i{display:inline-block;width:1.2rem;height:.55rem;background:#fff;border-radius:2px;box-shadow:0 -.32rem 0 #F5C518}
+.hero .go{font-weight:500;text-decoration:none;border:1.5px solid rgba(255,255,255,.55);padding:.45rem 1.1rem;border-radius:999px}
+.hero .go:hover{background:#fff;color:#2B50E6}
+.hero .in{display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:end;padding:3rem 0 0}
+.hero h1{font-size:clamp(2.8rem,8vw,6rem);font-weight:800}
+.hero h1 em{font-style:normal;color:#F5C518}
+.hero p{max-width:32rem;font-size:1.2rem;margin:1.4rem 0 2rem;color:rgba(255,255,255,.88)}
+.btn{display:inline-block;background:#F5C518;color:#14202B;font-weight:500;text-decoration:none;padding:.9rem 1.7rem;border-radius:999px}
+.btn:hover{filter:brightness(1.06)}
+.print{width:100%;max-width:420px;justify-self:end;margin-bottom:-6px}
+.print svg{width:100%;height:auto;display:block}
+.print rect.l{transform-box:fill-box;transform-origin:center;animation:lay .35s ease-out both;animation-delay:calc(var(--i)*80ms)}
+.print .nozzle{animation:noz 2.4s ease-out both}
+@keyframes lay{from{transform:scaleX(0);opacity:0}to{transform:scaleX(1);opacity:1}}
+@keyframes noz{from{transform:translateY(calc(var(--n)*1px))}to{transform:translateY(0)}}
+@media (prefers-reduced-motion:reduce){.print rect.l,.print .nozzle{animation:none}}
+.stripe{height:14px;background:repeating-linear-gradient(90deg,#F5C518 0 60px,#14202B 60px 120px,#fff 120px 180px,#2B50E6 180px 240px)}
+section#secciones{padding:4rem 0 3rem}
+section#secciones h2{font-size:clamp(2rem,4.5vw,3rem);margin-bottom:.6rem}
+.lead{color:var(--muted);max-width:38rem;margin:0 0 2.2rem}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:1.25rem}
+.tile{--c:#2B50E6;background:var(--surface);border:1px solid var(--line);border-top:8px solid var(--c);border-radius:14px;padding:1.5rem;text-decoration:none;display:flex;flex-direction:column;gap:.55rem;min-height:190px}
+.tile:hover{border-color:var(--c);transform:translateY(-3px)}
+.tile{transition:transform .15s,border-color .15s}
+.tile h3{font-size:1.55rem}
+.tile p{margin:0;color:var(--muted)}
+.tile .more{margin-top:auto;font-weight:500;color:var(--ink)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+footer{border-top:1px solid var(--line);padding:2rem 0 3rem;color:var(--muted);font-size:.95rem}
+footer p{max-width:42rem;margin:.4rem 0}
+@media (max-width:760px){
+  .hero .in{grid-template-columns:1fr;padding-top:2rem}
+  .print{max-width:300px;justify-self:center}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="bar">
+      <a class="logo" href="#inicio"><i></i>Capa Uno</a>
+      <nav aria-label="Secciones"><a href="#inicio" aria-current="page">Portada</a><a href="https://claude.ai/artifact/SQqLA8XZbjh6NQE25u4485">Guías</a><a href="https://claude.ai/artifact/RpPhGHCfQpqcL5JeQmL8wB">Problemas</a><a href="__F__">Filamentos</a><a href="https://claude.ai/artifact/NLF9qoZwDQ1hKBbJgm5jKJ">Impresoras</a><a href="__C__">Comparativa</a></nav>
+    </div>
+    <div class="in" id="inicio">
+      <div style="padding-bottom:3rem">
+        <h1>Que la primera capa salga <em>bien</em> a la primera.</h1>
+        <p>Guías claras en español para calibrar, arreglar y elegir tu impresora 3D, probadas en una máquina de verdad.</p>
+        <a class="btn" href="#secciones">Ver las secciones</a>
+      </div>
+      <div class="print" aria-hidden="true"><svg id="pr" viewBox="0 0 320 340"></svg></div>
+    </div>
+  </div>
+  <div class="stripe"></div>
+</header>
+
+<main>
+<section id="secciones">
+  <div class="wrap">
+    <h2>Todo lo que necesitas saber</h2>
+    <p class="lead">Elige una sección. Cada una se abre en una pestaña nueva para que no pierdas esta portada.</p>
+    <div class="tiles">
+      <a class="tile" style="--c:#2B50E6" href="https://claude.ai/artifact/SQqLA8XZbjh6NQE25u4485" target="_blank" rel="noopener"><h3>Guías y artículos</h3><p>Nivelar la cama, elegir filamento, ajustar el slicer y cuidar la boquilla, paso a paso.</p><span class="more">Leer las guías <span class="sr">(se abre en una pestaña nueva)</span></span></a>
+      <a class="tile" style="--c:#E4572E" href="https://claude.ai/artifact/RpPhGHCfQpqcL5JeQmL8wB" target="_blank" rel="noopener"><h3>Problemas comunes</h3><p>Diez fallos de impresión: cómo reconocerlos, por qué ocurren y cómo arreglarlos.</p><span class="more">Resolver un problema <span class="sr">(se abre en una pestaña nueva)</span></span></a>
+      <a class="tile" style="--c:#2FB67C" href="__F__" target="_blank" rel="noopener"><h3>Tipos de filamento</h3><p>Rígidos, flexibles y técnicos: qué material elegir y cuáles son flexibles.</p><span class="more">Ver los materiales <span class="sr">(se abre en una pestaña nueva)</span></span></a>
+      <a class="tile" style="--c:#F5C518" href="https://claude.ai/artifact/NLF9qoZwDQ1hKBbJgm5jKJ" target="_blank" rel="noopener"><h3>Impresoras más usadas</h3><p>Fichas con especificaciones, precios orientativos y enlaces de compra.</p><span class="more">Ver las impresoras <span class="sr">(se abre en una pestaña nueva)</span></span></a>
+      <a class="tile" style="--c:#8E5BD6" href="__C__" target="_blank" rel="noopener"><h3>Comparativa</h3><p>Los seis modelos más usados, lado a lado: volumen, tipo y precio.</p><span class="more">Comparar modelos <span class="sr">(se abre en una pestaña nueva)</span></span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><p class="autor">Autor: <strong>Tu nombre</strong></p>
+    <strong>Capa Uno</strong>
+    <p>Algunos enlaces son de afiliación: si compras a través de ellos puedo recibir una comisión, sin coste extra para ti.</p>
+    <p>© 2026 Capa Uno. Todos los derechos reservados.</p>
+  </div></footer>
+
+<script>
+(function(){
+  var svg=document.getElementById('pr'),n=16,h=14,gap=3,base=300;
+  var html='<rect x="20" y="308" width="280" height="10" rx="3" fill="#fff" opacity=".3"/>';
+  for(var i=0;i<n;i++){
+    var t=i/(n-1),w=240*Math.sqrt(1-Math.pow(t*0.98,2.2))+30;
+    var y=base-i*(h+gap)+gap-h;
+    html+='<rect class="l" style="--i:'+i+'" x="'+(160-w/2)+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="4" fill="'+(i%4===3?'#F5C518':'#FFFFFF')+'"/>';
+  }
+  var topY=base-(n-1)*(h+gap)+gap-h;
+  html+='<g class="nozzle" style="--n:'+(n*17)+'"><rect x="146" y="'+(topY-46)+'" width="28" height="22" rx="4" fill="#14202B"/><path d="M150 '+(topY-24)+'h20l-6 20h-8z" fill="#14202B"/></g>';
+  svg.innerHTML=html;
+})();
+</script>
+</body>
+</html>

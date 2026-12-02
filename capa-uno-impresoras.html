@@ -1,16 +1,9 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-page="impresoras">
 <head>
-  <meta name="google-site-verification" content="xxSrR4_HuND2L4W7lkH0L7euPH_QuL8vyO6ly6OCRTY" />
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TQ6CLMSV"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Impresoras más usadas · Capa Uno</title>
+<title>Impresoras más usadas</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500&display=swap">
 <style>
 :root{
@@ -32,8 +25,8 @@ html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 var(--body)}
 a{color:var(--accent)}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
-.wrap{max-width:1040px;margin:0 auto;padding:0 1.25rem}
-h1,h2,h3{font-family:var(--head);line-height:1.08;margin:0;letter-spacing:-.02em}
+.wrap{max-width:960px;margin:0 auto;padding:0 1.25rem}
+h1,h2,h3{font-family:var(--head);line-height:1.1;letter-spacing:-.02em;margin:0}
 header.top{display:flex;justify-content:space-between;align-items:center;padding:1.1rem 0;gap:1rem;flex-wrap:wrap}
 .logo{font:800 1.3rem var(--head);text-decoration:none;color:var(--ink)}
 .links{display:flex;gap:1.3rem;font-weight:500}
@@ -67,30 +60,35 @@ tr:last-child th,tr:last-child td{border-bottom:0}
 .pros h3{color:var(--good)} .cons h3{color:var(--bad)}
 .btn{display:inline-block;background:var(--accent);color:var(--accent-ink);font-weight:500;text-decoration:none;padding:.8rem 1.4rem;border-radius:999px}
 .note{font-size:.92rem;color:var(--muted)}
+.tablewrap{overflow-x:auto}
+.cmp{min-width:640px}
+.cmp th{width:auto}
 .price{margin:.2rem 0 1rem;font-size:1.3rem}
 .price span{font-size:.9rem;color:var(--muted);font-weight:400}
 .card .pr{color:var(--ink);font-weight:500}
 .nav{display:flex;justify-content:space-between;gap:1rem;margin-top:2.5rem;padding-top:1.2rem;border-top:1px solid var(--line);font-weight:500;flex-wrap:wrap}
 footer{border-top:1px solid var(--line);padding:1.5rem 0 2.5rem;color:var(--muted);font-size:.92rem}
 @media (max-width:720px){.detail,.pc{grid-template-columns:1fr}}
+
+.sitehead{background:#2B50E6;color:#fff}
+.sitehead .bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;max-width:1080px;margin:0 auto;padding:1rem 1.25rem}
+.sitehead .logo{font:800 1.4rem var(--head);text-decoration:none;color:#fff;display:flex;align-items:center;gap:.55rem;letter-spacing:-.03em}
+.sitehead .logo i{display:inline-block;width:1.1rem;height:.5rem;background:#fff;border-radius:2px;box-shadow:0 -.3rem 0 #F5C518}
+.sitehead nav{display:flex;gap:1.1rem;flex-wrap:wrap;font-weight:500;font-size:.95rem}
+.sitehead nav a{color:#fff;text-decoration:none;opacity:.85;padding:.15rem 0;border-bottom:2px solid transparent}
+.sitehead nav a:hover{opacity:1}
+.sitehead nav a[aria-current]{opacity:1;border-bottom-color:#F5C518}
+.sitehead a:focus-visible{outline-color:#F5C518}
+.sitehead .stripe{height:10px;background:repeating-linear-gradient(90deg,#F5C518 0 60px,#14202B 60px 120px,#fff 120px 180px,#2B50E6 180px 240px)}
+footer .autor{color:var(--ink);font-size:1rem;margin:0 0 .6rem}
 </style>
 </head>
 <body>
+<div id="sitehead"></div>
 <div class="wrap">
-<header class="top">
-    <a class="logo" href="#inicio"><i></i>Inicio</a>
-    <nav aria-label="Principal">
-      <a href="#guias">Guías</a>
-      <a href="articulos.html">Artículos</a>
-      <a href="capa-uno-problemas.html">Problemas</a>
-      <a href="#filamentos">Filamentos</a>
-      <a href="#populares">Más usadas</a>
-      <a href="#comparativa">Comparativa</a>
-    </nav>
-  </header>
 <main id="app"></main>
 </div>
-<footer><div class="wrap">Capa Uno · Revisado en diciembre de 2026. Las especificaciones pueden cambiar: confírmalas en la web del fabricante. Algunos enlaces son de afiliación.</div></footer>
+<footer><div class="wrap"><p class="autor">Autor: <strong>Tu nombre</strong></p>Capa Uno · Revisado en diciembre de 2026. Las especificaciones pueden cambiar: confírmalas en la web del fabricante. Algunos enlaces son de afiliación.</div></footer>
 
 <script>
 /* Para añadir fotos reales: crea una carpeta "img" junto a este archivo y guarda cada foto con el id del modelo, por ejemplo img/a1-mini.jpg. Si no existe, se muestra la ilustración. */
@@ -143,7 +141,7 @@ function fig(p){return '<div class="fig">'+art(p.t,p.c)+'<img src="img/'+p.id+'.
 function list(a){return a.map(function(x){return '<li>'+x+'</li>'}).join('')}
 var h='<section class="view on" id="v-inicio"><h1>Las impresoras más usadas</h1><p class="lead">Ficha de cada modelo con sus especificaciones, ventajas y para quién es. Las imágenes son ilustraciones orientativas. Los precios son orientativos, con IVA, consultados en diciembre de 2026: cambian con frecuencia, así que confírmalos en la tienda.</p><div class="grid">';
 P.forEach(function(p){h+='<a class="card" href="#'+p.id+'">'+fig(p)+'<div class="txt"><span class="tag">'+p.tag+'</span><h2>'+p.name+'</h2><p>'+p.who+'</p><p class="pr">'+p.price+'</p></div></a>'});
-h+='</div></section>';
+h+='</div><p style="margin-top:1.5rem"><a data-link="comparativa" href="#">Comparar todos los modelos en una tabla</a></p></section>';
 P.forEach(function(p,i){
   var a=P[(i+P.length-1)%P.length],b=P[(i+1)%P.length];
   h+='<section class="view" id="v-'+p.id+'"><article><div class="detail">'+fig(p)+'<div><span class="tag">'+p.tag+'</span><h1>'+p.name+'</h1><p class="sum">'+p.sum+'</p><table>'+p.specs.map(function(s){return '<tr><th>'+s[0]+'</th><td>'+s[1]+'</td></tr>'}).join('')+'</table></div></div>'
@@ -158,11 +156,21 @@ function show(){
   if(!ok)id='inicio';
   document.querySelectorAll('.view').forEach(function(v){v.classList.toggle('on',v.id==='v-'+id)});
   var p=P.filter(function(x){return x.id===id})[0];
-  document.title=(p?p.name:'Impresoras más usadas')+' · Capa Uno';
+  document.title=(p?p.name:'Impresoras más usadas');
   window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',show);
 show();
+</script>
+<script>
+var LINKS={portada:'https://claude.ai/artifact/1ax2WRM8dDRTvApANURkXk',guias:'https://claude.ai/artifact/SQqLA8XZbjh6NQE25u4485',problemas:'https://claude.ai/artifact/RpPhGHCfQpqcL5JeQmL8wB',filamentos:'__F__',impresoras:'https://claude.ai/artifact/NLF9qoZwDQ1hKBbJgm5jKJ',comparativa:'__C__'};
+(function(){
+var items=[['portada','Portada'],['guias','Guías'],['problemas','Problemas'],['filamentos','Filamentos'],['impresoras','Impresoras'],['comparativa','Comparativa']];
+var cur=document.documentElement.getAttribute('data-page');
+var nav=items.map(function(i){return '<a href="'+LINKS[i[0]]+'"'+(i[0]===cur?' aria-current="page"':'')+'>'+i[1]+'</a>'}).join('');
+document.getElementById('sitehead').innerHTML='<header class="sitehead"><div class="bar"><a class="logo" href="'+LINKS.portada+'"><i></i>Capa Uno</a><nav aria-label="Secciones">'+nav+'</nav></div><div class="stripe"></div></header>';
+document.querySelectorAll('[data-link]').forEach(function(a){a.href=LINKS[a.getAttribute('data-link')]+(a.getAttribute('data-hash')||'')});
+})();
 </script>
 </body>
 </html>

@@ -1,16 +1,9 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-page="guias">
 <head>
-  <meta name="google-site-verification" content="xxSrR4_HuND2L4W7lkH0L7euPH_QuL8vyO6ly6OCRTY" />
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TQ6CLMSV"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Artículos · Capa Uno</title>
+<title>Guías y artículos</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500&display=swap">
 <style>
 :root{
@@ -59,32 +52,34 @@ th{font-family:var(--head)}
 .scroll table{min-width:480px}
 .nav{display:flex;justify-content:space-between;gap:1rem;margin-top:2.5rem;padding-top:1.2rem;border-top:1px solid var(--line);font-weight:500}
 footer{border-top:1px solid var(--line);padding:1.5rem 0 2.5rem;color:var(--muted);font-size:.92rem}
+
+.sitehead{background:#2B50E6;color:#fff}
+.sitehead .bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;max-width:1080px;margin:0 auto;padding:1rem 1.25rem}
+.sitehead .logo{font:800 1.4rem var(--head);text-decoration:none;color:#fff;display:flex;align-items:center;gap:.55rem;letter-spacing:-.03em}
+.sitehead .logo i{display:inline-block;width:1.1rem;height:.5rem;background:#fff;border-radius:2px;box-shadow:0 -.3rem 0 #F5C518}
+.sitehead nav{display:flex;gap:1.1rem;flex-wrap:wrap;font-weight:500;font-size:.95rem}
+.sitehead nav a{color:#fff;text-decoration:none;opacity:.85;padding:.15rem 0;border-bottom:2px solid transparent}
+.sitehead nav a:hover{opacity:1}
+.sitehead nav a[aria-current]{opacity:1;border-bottom-color:#F5C518}
+.sitehead a:focus-visible{outline-color:#F5C518}
+.sitehead .stripe{height:10px;background:repeating-linear-gradient(90deg,#F5C518 0 60px,#14202B 60px 120px,#fff 120px 180px,#2B50E6 180px 240px)}
+footer .autor{color:var(--ink);font-size:1rem;margin:0 0 .6rem}
 </style>
 </head>
 <body>
+<div id="sitehead"></div>
 <div class="wrap">
-<header class="top">
-    <a class="logo" href="#inicio"><i></i>Inicio</a>
-    <nav aria-label="Principal">
-      <a href="#guias">Guías</a>
-      <a href="articulos.html">Artículos</a>
-      <a href="capa-uno-problemas.html">Problemas</a>
-      <a href="#filamentos">Filamentos</a>
-      <a href="#populares">Más usadas</a>
-      <a href="#comparativa">Comparativa</a>
-    </nav>
-  </header>
 
 <main>
 <section class="view on" id="v-inicio">
-  <h1>Artículos</h1>
+  <h1>Guías y artículos</h1>
   <p class="meta">Guías completas para imprimir en 3D con menos errores y menos filamento tirado.</p>
   <div class="list">
     <a class="item" href="#nivelar-cama"><span class="tag">Principiantes</span><h2>Cómo nivelar la cama paso a paso</h2><p>El método del folio y cómo ajustar la altura de la primera capa.</p></a>
     <a class="item" href="#filamento"><span class="tag">Principiantes</span><h2>PLA, PETG o ABS: qué filamento elegir</h2><p>Temperaturas, ventajas y cuándo usar cada material.</p></a>
     <a class="item" href="#slicer"><span class="tag">Software</span><h2>Primeros ajustes en Cura y PrusaSlicer</h2><p>Los parámetros que más influyen en la calidad.</p></a>
     <a class="item" href="#boquilla"><span class="tag">Mantenimiento</span><h2>Limpiar y cambiar una boquilla obstruida</h2><p>Cómo reconocer el problema y resolverlo sin dañar el hotend.</p></a>
-    <a class="item" href="#tipos-filamento"><span class="tag">Materiales</span><h2>Tipos de filamento y cuáles son flexibles</h2><p>De los rígidos (PLA, PETG, ABS) a los flexibles (TPU, TPE) y los técnicos.</p></a>
+    <a class="item" data-link="filamentos" href="#"><span class="tag">Materiales</span><h2>Tipos de filamento y cuáles son flexibles</h2><p>De los rígidos (PLA, PETG, ABS) a los flexibles (TPU, TPE) y los técnicos.</p></a>
   </div>
 </section>
 
@@ -175,62 +170,33 @@ footer{border-top:1px solid var(--line);padding:1.5rem 0 2.5rem;color:var(--mute
   <div class="tip">Cuidado con las quemaduras: el hotend alcanza más de 200 °C. Usa herramientas y no toques el bloque calefactor con la mano.</div>
   <div class="nav"><a href="#slicer">Anterior: slicer</a><a href="#inicio">Todos los artículos</a></div>
 </article></section>
-<section class="view" id="v-tipos-filamento"><article>
-  <span class="tag">Materiales</span>
-  <h1>Tipos de filamento y cuáles son flexibles</h1>
-  <p class="meta">9 min de lectura</p>
-  <p>El filamento es el material con el que imprime tu impresora. Cada tipo tiene propiedades distintas: unos son rígidos y fáciles, otros flexibles o preparados para soportar calor y desgaste. Las temperaturas de esta guía son orientativas: consulta siempre la etiqueta de tu bobina.</p>
-  <h2>Filamentos rígidos</h2>
-  <ul>
-    <li><strong>PLA:</strong> el más fácil y el más usado. Imprime a unos 190–220 °C, apenas se deforma y vale para casi todo, pero no soporta el calor.</li>
-    <li><strong>PETG:</strong> más resistente que el PLA y con algo de flexibilidad. Imprime a unos 230–250 °C y tiende a dejar hilos.</li>
-    <li><strong>ABS:</strong> aguanta el calor y los golpes, pero necesita recinto cerrado y ventilación porque se deforma y desprende vapores.</li>
-    <li><strong>ASA:</strong> parecido al ABS, pero resiste mejor el sol y la intemperie. Es buena opción para piezas de exterior.</li>
-    <li><strong>Policarbonato (PC):</strong> muy resistente y tolerante al calor, aunque exige temperaturas altas (en torno a 260–310 °C) y una máquina preparada.</li>
-  </ul>
-  <h2>Filamentos flexibles</h2>
-  <p>Sí, existen filamentos flexibles. Se doblan, se estiran y recuperan su forma, y sirven para fundas, juntas, suelas, ruedas o piezas que absorban impactos.</p>
-  <ul>
-    <li><strong>TPU:</strong> el flexible más extendido. Es un elastómero termoplástico, resistente al desgaste y a la abrasión. Se vende con distintas durezas, medidas en escala Shore A: la de 95A es la más común y la más fácil de imprimir, y las de 90A o 85A son más blandas.</li>
-    <li><strong>TPE:</strong> una familia más amplia de elastómeros. Suele ser más blando y elástico que el TPU, pero también más difícil de imprimir. A veces el nombre se usa de forma genérica para cualquier filamento flexible.</li>
-    <li><strong>PLA flexible:</strong> mezclas de PLA con otros polímeros que lo hacen algo flexible. Son más fáciles de imprimir, pero menos elásticos que el TPU.</li>
-  </ul>
-  <h2>Cómo imprimir flexibles</h2>
-  <ol>
-    <li>Usa una velocidad baja (por ejemplo, 20–30 mm/s). Si vas rápido, el filamento se comprime y se atasca.</li>
-    <li>Reduce la retracción al mínimo o desactívala, porque el material es elástico.</li>
-    <li>Una impresora con extrusor directo (direct drive) lo hace mucho más fácil que una con sistema Bowden.</li>
-    <li>Mantén la bobina seca: el TPU absorbe humedad y deja burbujas y hilos.</li>
-  </ol>
-  <div class="tip">Empieza con un TPU de 95A. Cuanto más blando es un filamento, más difícil resulta imprimirlo.</div>
-  <h2>Filamentos técnicos y especiales</h2>
-  <ul>
-    <li><strong>Nailon (PA):</strong> muy resistente al desgaste, útil para engranajes y piezas móviles. Absorbe mucha humedad y es algo flexible en piezas finas.</li>
-    <li><strong>Con fibra de carbono (PLA-CF, PETG-CF, PA-CF):</strong> más rígidos y ligeros. Son abrasivos, así que necesitan una boquilla de acero endurecido.</li>
-    <li><strong>PVA:</strong> se disuelve en agua y se usa para soportes de piezas complejas.</li>
-    <li><strong>Decorativos (silk, madera, metal):</strong> mezclas con acabados especiales pensadas para figuras y objetos de exposición.</li>
-  </ul>
-  <h2>Guía rápida para elegir</h2>
-  <ul><li>Primeras piezas y decoración: PLA.</li><li>Piezas resistentes o que se mojan: PETG.</li><li>Calor o exterior: ASA o ABS, con recinto cerrado.</li><li>Piezas que se doblan o amortiguan golpes: TPU.</li></ul>
-  <div class="nav"><a href="#boquilla">Anterior: boquilla</a><a href="#inicio">Todos los artículos</a></div>
-</article></section>
 </main>
 </div>
-<footer><div class="wrap">Capa Uno · Guías de impresión 3D en español.</div></footer>
+<footer><div class="wrap"><p class="autor">Autor: <strong>Tu nombre</strong></p>Capa Uno · Guías de impresión 3D en español.</div></footer>
 
 <script>
 (function(){
-  var ids=['inicio','nivelar-cama','filamento','slicer','boquilla','tipos-filamento'];
+  var ids=['inicio','nivelar-cama','filamento','slicer','boquilla'];
   function show(){
     var h=(location.hash||'').replace('#','');
     if(ids.indexOf(h)<0)h='inicio';
     ids.forEach(function(i){document.getElementById('v-'+i).classList.toggle('on',i===h)});
-    var t={inicio:'Artículos','nivelar-cama':'Cómo nivelar la cama','filamento':'PLA, PETG o ABS',slicer:'Ajustes del slicer',boquilla:'Limpiar la boquilla','tipos-filamento':'Tipos de filamento'};
-    document.title=t[h]+' · Capa Uno';
+    var t={inicio:'Guías y artículos','nivelar-cama':'Cómo nivelar la cama','filamento':'PLA, PETG o ABS',slicer:'Ajustes del slicer',boquilla:'Limpiar la boquilla'};
+    document.title=t[h];
     window.scrollTo(0,0);
   }
   window.addEventListener('hashchange',show);
   show();
+})();
+</script>
+<script>
+var LINKS={portada:'https://claude.ai/artifact/1ax2WRM8dDRTvApANURkXk',guias:'https://claude.ai/artifact/SQqLA8XZbjh6NQE25u4485',problemas:'https://claude.ai/artifact/RpPhGHCfQpqcL5JeQmL8wB',filamentos:'__F__',impresoras:'https://claude.ai/artifact/NLF9qoZwDQ1hKBbJgm5jKJ',comparativa:'__C__'};
+(function(){
+var items=[['portada','Portada'],['guias','Guías'],['problemas','Problemas'],['filamentos','Filamentos'],['impresoras','Impresoras'],['comparativa','Comparativa']];
+var cur=document.documentElement.getAttribute('data-page');
+var nav=items.map(function(i){return '<a href="'+LINKS[i[0]]+'"'+(i[0]===cur?' aria-current="page"':'')+'>'+i[1]+'</a>'}).join('');
+document.getElementById('sitehead').innerHTML='<header class="sitehead"><div class="bar"><a class="logo" href="'+LINKS.portada+'"><i></i>Capa Uno</a><nav aria-label="Secciones">'+nav+'</nav></div><div class="stripe"></div></header>';
+document.querySelectorAll('[data-link]').forEach(function(a){a.href=LINKS[a.getAttribute('data-link')]+(a.getAttribute('data-hash')||'')});
 })();
 </script>
 </body>
