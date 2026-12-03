@@ -7,6 +7,9 @@ PÁGINAS (deben estar todas en la misma carpeta)
 - filamentos.html   Tipos de filamento
 - impresoras.html   Impresoras más usadas
 - comparativa.html  Comparativa
+- politica-cookies.html  Política de cookies (enlazada desde el aviso de cookies)
+- cookies.js        Aviso de cookies y Google Analytics (G-S9D0Q30752). Solo se activa si el visitante acepta.
+- sitemap.xml       Mapa del sitio para Google Search Console
 
 CÓMO USARLA
 Haz doble clic en index.html. Todas las páginas están enlazadas entre sí.
@@ -15,7 +18,7 @@ Para subirla a internet (Netlify, Cloudflare Pages, GitHub Pages) sube la carpet
 AUTOR: Iraitz Lamana (aparece al final de cada página)
 
 FOTOS (opcionales)
-- img/              fotos de impresoras: a1-mini.jpg, p1s.jpg, p2s.jpg,
+- img/              fotos de impresoras (YA INCLUIDAS): a1-mini.jpg, p1s.jpg, p2s.jpg,
                     ender-3-v3-se.jpg, centauri-carbon.jpg, prusa-mk4s.jpg
 - img/problemas/    fotos de problemas: primera-capa.jpg, stringing.jpg, warping.jpg,
                     subextrusion.jpg, pata-de-elefante.jpg, capas-desplazadas.jpg,
