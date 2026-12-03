@@ -1,13 +1,6 @@
 <!DOCTYPE html>
 <html lang="es" data-page="impresoras">
 <head>
-  <meta name="google-site-verification" content="xxSrR4_HuND2L4W7lkH0L7euPH_QuL8vyO6ly6OCRTY" />
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TQ6CLMSV"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Impresoras más usadas</title>
@@ -95,12 +88,12 @@ footer .autor{color:var(--ink);font-size:1rem;margin:0 0 .6rem}
 <div class="wrap">
 <main id="app"></main>
 </div>
-<footer><div class="wrap"><p class="autor">Autor: <strong>Tu nombre</strong></p>Capa Uno · Revisado en diciembre de 2026. Las especificaciones pueden cambiar: confírmalas en la web del fabricante. Algunos enlaces son de afiliación.</div></footer>
+<footer><div class="wrap"><p class="autor">Autor: <strong>Iraitz Lamana</strong></p>Capa Uno · Revisado en diciembre de 2026. Las especificaciones pueden cambiar: confírmalas en la web del fabricante. Algunos enlaces son de afiliación.</div></footer>
 
 <script>
 /* Para añadir fotos reales: crea una carpeta "img" junto a este archivo y guarda cada foto con el id del modelo, por ejemplo img/a1-mini.jpg. Si no existe, se muestra la ilustración. */
 var P=[
-{id:'a1mini',name:'Bambu Lab A1 mini',tag:'Para empezar',t:'open',c:'#2B50E6',price:'Desde 199 € (combo con AMS lite: 319 €)',store:'Bambu Lab',url:'https://eu.store.bambulab.com/es/products/a1-mini',
+{id:'a1-mini',name:'Bambu Lab A1 mini',tag:'Para empezar',t:'open',c:'#2B50E6',price:'Desde 199 € (combo con AMS lite: 319 €)',store:'Bambu Lab',url:'https://eu.store.bambulab.com/es/products/a1-mini',
  sum:'Una impresora pequeña, rápida y casi lista para usar. Es la opción más habitual para quien da sus primeros pasos y tiene poco espacio.',
  specs:[['Volumen','180 × 180 × 180 mm'],['Tipo','Abierta'],['Nivelación automática','Sí'],['Multicolor','Con AMS lite (versión combo)'],['Materiales','PLA, PETG, TPU']],
  pros:['Muy fácil de poner en marcha','Rápida y relativamente silenciosa','Ocupa poco espacio'],
@@ -118,19 +111,19 @@ var P=[
  pros:['Supervisa los trabajos de forma más activa','Evolución de un modelo muy probado'],
  cons:['Cuesta más que la P1S'],
  who:'Quien quiere la opción más reciente de la gama media.'},
-{id:'creality',name:'Creality Ender-3 V3 SE',tag:'Presupuesto ajustado',t:'open',c:'#14202B',price:'Unos 170–240 €',store:'Creality',url:'https://store.creality.com/es/collections/ender-series-3d-printer',
+{id:'ender-3-v3-se',name:'Creality Ender-3 V3 SE',tag:'Presupuesto ajustado',t:'open',c:'#14202B',price:'Unos 170–240 €',store:'Creality',url:'https://store.creality.com/es/collections/ender-series-3d-printer',
  sum:'Heredera de la serie Ender-3, una de las más populares del mundo. Es económica y tiene una comunidad enorme que facilita encontrar ayuda y mejoras.',
  specs:[['Volumen','220 × 220 × 250 mm'],['Tipo','Abierta'],['Nivelación automática','Sí (CR Touch)'],['Extrusor','Directo (Sprite)'],['Materiales','PLA, PETG, TPU']],
  pros:['Muy económica','Gran comunidad y piezas de mejora','Extrusor directo y nivelación automática'],
  cons:['Puede requerir más ajustes que una Bambu Lab','Sin cámara cerrada'],
  who:'Quien empieza con presupuesto limitado y no le importa trastear.'},
-{id:'elegoo',name:'Elegoo Centauri Carbon',tag:'Calidad-precio',t:'closed',c:'#2B50E6',price:'Centauri Carbon 2 desde 349 €',store:'Elegoo',url:'https://eu.elegoo.com/products/centauri-carbon-2',
+{id:'centauri-carbon',name:'Elegoo Centauri Carbon',tag:'Calidad-precio',t:'closed',c:'#2B50E6',price:'Centauri Carbon 2 desde 349 €',store:'Elegoo',url:'https://eu.elegoo.com/products/centauri-carbon-2',
  sum:'Una máquina compacta, cerrada y de calentamiento rápido que compite en precio con modelos de gama inferior.',
  specs:[['Volumen','256 × 256 × 256 mm'],['Tipo','Cerrada, CoreXY'],['Multicolor','Según la versión (la Centauri Carbon 2 admite 4 colores con CANVAS)'],['Materiales','PLA, PETG, TPU, ABS, ASA, PC, nailon y fibra de carbono']],
  pros:['Cerrada a un precio contenido','Se calienta rápido'],
  cons:['Menos accesorios que el ecosistema de Bambu Lab'],
  who:'Quien busca una cerrada barata sin renunciar a velocidad.'},
-{id:'prusa',name:'Prusa MK4S',tag:'Fiabilidad',t:'open',c:'#14202B',price:'Kit desde unos 680 €',store:'Prusa',url:'https://www.prusa3d.com/es/producto/kit-de-impresora-3d-original-prusa-mk4s/',
+{id:'prusa-mk4s',name:'Prusa MK4S',tag:'Fiabilidad',t:'open',c:'#14202B',price:'Kit desde unos 680 €',store:'Prusa',url:'https://www.prusa3d.com/es/producto/kit-de-impresora-3d-original-prusa-mk4s/',
  sum:'Muy valorada por los aficionados exigentes. Destaca por su durabilidad, su soporte técnico y las piezas de repuesto disponibles.',
  specs:[['Volumen','250 × 210 × 220 mm'],['Tipo','Abierta'],['Nivelación automática','Sí'],['Multicolor','Opcional (módulo MMU3)'],['Fabricante','Prusa Research (Chequia)']],
  pros:['Muy duradera y fácil de reparar','Soporte y comunidad de calidad','Fabricación europea'],
@@ -170,7 +163,7 @@ window.addEventListener('hashchange',show);
 show();
 </script>
 <script>
-var LINKS={portada:'https://claude.ai/artifact/1ax2WRM8dDRTvApANURkXk',guias:'https://claude.ai/artifact/SQqLA8XZbjh6NQE25u4485',problemas:'https://claude.ai/artifact/RpPhGHCfQpqcL5JeQmL8wB',filamentos:'__F__',impresoras:'https://claude.ai/artifact/NLF9qoZwDQ1hKBbJgm5jKJ',comparativa:'__C__'};
+var LINKS={portada:'index.html',guias:'articulos.html',problemas:'problemas.html',filamentos:'filamentos.html',impresoras:'impresoras.html',comparativa:'comparativa.html'};
 (function(){
 var items=[['portada','Portada'],['guias','Guías'],['problemas','Problemas'],['filamentos','Filamentos'],['impresoras','Impresoras'],['comparativa','Comparativa']];
 var cur=document.documentElement.getAttribute('data-page');
