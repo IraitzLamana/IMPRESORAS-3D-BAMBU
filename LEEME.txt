@@ -1,14 +1,24 @@
 CAPA UNO - Web sobre impresoras 3D
 
-1. Descomprime esta carpeta.
-2. Haz doble clic en index.html para abrir la web en el navegador.
-   (O abre la carpeta en Visual Studio Code y usa la extensión Live Server.)
+PÁGINAS (deben estar todas en la misma carpeta)
+- index.html        Portada
+- articulos.html    Guías y artículos
+- problemas.html    Problemas comunes
+- filamentos.html   Tipos de filamento
+- impresoras.html   Impresoras más usadas
+- comparativa.html  Comparativa
 
-Archivos:
-- index.html       Web principal
-- impresoras.html  Fichas de las impresoras (precios y enlaces)
-- articulos.html   Artículos completos
-- img/             Aquí van tus fotos (ver img/LEEME.txt)
+CÓMO USARLA
+Haz doble clic en index.html. Todas las páginas están enlazadas entre sí.
+Para subirla a internet (Netlify, Cloudflare Pages, GitHub Pages) sube la carpeta completa.
 
-Mantén los archivos juntos en la misma carpeta.
-Necesitas internet para cargar las tipografías de Google Fonts.
+AUTOR: Iraitz Lamana (aparece al final de cada página)
+
+FOTOS (opcionales)
+- img/              fotos de impresoras: a1-mini.jpg, p1s.jpg, p2s.jpg,
+                    ender-3-v3-se.jpg, centauri-carbon.jpg, prusa-mk4s.jpg
+- img/problemas/    fotos de problemas: primera-capa.jpg, stringing.jpg, warping.jpg,
+                    subextrusion.jpg, pata-de-elefante.jpg, capas-desplazadas.jpg,
+                    ringing.jpg, atasco.jpg, granos.jpg, voladizos.jpg
+Si una foto no existe, se muestra una ilustración o no se muestra nada.
+Proporción recomendada: 4:3 (1200 x 900 px).
