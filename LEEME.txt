@@ -2,8 +2,10 @@ CAPA UNO - Web sobre impresoras 3D
 
 PÁGINAS (deben estar todas en la misma carpeta)
 - index.html        Portada
-- articulos.html    Guías y artículos
-- problemas.html    Problemas comunes
+- articulos.html    Guías y artículos (listado)
+- articulos/        Una página por cada artículo
+- problemas.html    Problemas comunes (listado)
+- problemas/        Una página por cada problema
 - filamentos.html   Tipos de filamento
 - impresoras.html   Impresoras más usadas
 - comparativa.html  Comparativa

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es" data-page="problemas">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La primera capa no se pega a la cama</title>
+<meta name="description" content="La pieza se despega durante la impresión, la boquilla la arrastra o las líneas quedan separadas y redondas. Causas y soluciones paso a paso.">
+<link rel="canonical" href="https://iraitzlamana.github.io/IMPRESORAS-3D-BAMBU/problemas/primera-capa-no-se-pega.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="La primera capa no se pega a la cama">
+<meta property="og:description" content="La pieza se despega durante la impresión, la boquilla la arrastra o las líneas quedan separadas y redondas. Causas y soluciones paso a paso.">
+<meta property="og:url" content="https://iraitzlamana.github.io/IMPRESORAS-3D-BAMBU/problemas/primera-capa-no-se-pega.html">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#EEF1F4; --surface:#FFFFFF; --ink:#14202B; --muted:#55636F; --line:#D3DAE1;
+  --accent:#2B50E6; --pla:#F5C518;
+  --head:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --body:"IBM Plex Sans","Helvetica Neue",Arial,sans-serif;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0F1720;--surface:#17222D;--ink:#E8EEF3;--muted:#9AA9B6;--line:#2B3947;--accent:#7C98FF;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#0F1720;--surface:#17222D;--ink:#E8EEF3;--muted:#9AA9B6;--line:#2B3947;--accent:#7C98FF;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.7 var(--body)}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:720px;margin:0 auto;padding:0 1.25rem}
+h1,h2,h3{font-family:var(--head);line-height:1.1;letter-spacing:-.02em;margin:0}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:1.1rem 0;gap:1rem;flex-wrap:wrap}
+.logo{font:800 1.3rem var(--head);text-decoration:none;color:var(--ink)}
+.back{font-weight:500;text-decoration:none}
+.view{display:none;padding:2rem 0 4rem}
+.view.on{display:block}
+h1{font-size:clamp(2rem,5vw,3rem);font-weight:800;margin-bottom:.8rem}
+.meta{color:var(--muted);margin:0 0 1.6rem;font-size:.95rem}
+.tag{display:inline-block;font-size:.85rem;font-weight:500;background:var(--pla);color:#14202B;padding:.1rem .6rem;border-radius:6px;margin-bottom:.8rem}
+article h2{font-size:1.5rem;margin:2rem 0 .6rem}
+article p,article li{max-width:65ch}
+article ol,article ul{padding-left:1.3rem}
+article li{margin-bottom:.5rem}
+.tip{background:var(--surface);border-left:4px solid var(--pla);border-radius:0 10px 10px 0;padding:.9rem 1.2rem;margin:1.5rem 0}
+.list{display:grid;gap:1rem;margin-top:1.8rem}
+.item{display:block;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1.3rem;text-decoration:none;color:var(--ink)}
+.item:hover{border-color:var(--accent)}
+.item h2{font-size:1.3rem;margin:.2rem 0 .4rem}
+.item p{margin:0;color:var(--muted)}
+table{border-collapse:collapse;width:100%;margin:1rem 0;background:var(--surface);border:1px solid var(--line)}
+th,td{text-align:left;padding:.6rem .8rem;border-bottom:1px solid var(--line);font-size:.97rem}
+th{font-family:var(--head)}
+.scroll{overflow-x:auto}
+.scroll table{min-width:480px}
+.nav{display:flex;justify-content:space-between;gap:1rem;margin-top:2.5rem;padding-top:1.2rem;border-top:1px solid var(--line);font-weight:500}
+footer{border-top:1px solid var(--line);padding:1.5rem 0 2.5rem;color:var(--muted);font-size:.92rem}
+
+.sitehead{background:#2B50E6;color:#fff}
+.sitehead .bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;max-width:1080px;margin:0 auto;padding:1rem 1.25rem}
+.sitehead .logo{font:800 1.4rem var(--head);text-decoration:none;color:#fff;display:flex;align-items:center;gap:.55rem;letter-spacing:-.03em}
+.sitehead .logo i{display:inline-block;width:1.1rem;height:.5rem;background:#fff;border-radius:2px;box-shadow:0 -.3rem 0 #F5C518}
+.sitehead nav{display:flex;gap:1.1rem;flex-wrap:wrap;font-weight:500;font-size:.95rem}
+.sitehead nav a{color:#fff;text-decoration:none;opacity:.85;padding:.15rem 0;border-bottom:2px solid transparent}
+.sitehead nav a:hover{opacity:1}
+.sitehead nav a[aria-current]{opacity:1;border-bottom-color:#F5C518}
+.sitehead a:focus-visible{outline-color:#F5C518}
+.sitehead .stripe{height:10px;background:repeating-linear-gradient(90deg,#F5C518 0 60px,#14202B 60px 120px,#fff 120px 180px,#2B50E6 180px 240px)}
+footer .autor{color:var(--ink);font-size:1rem;margin:0 0 .6rem}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.1rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1.2rem 1.3rem;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:.45rem}
+.card:hover{border-color:var(--accent)}
+.card h2{font-size:1.2rem}
+.card p{margin:0;color:var(--muted);font-size:.96rem}
+.sym{font-size:1.15rem;margin:.6rem 0 1rem}
+.ph{margin:1rem 0}
+.ph img{width:100%;max-height:420px;object-fit:cover;border-radius:14px;border:1px solid var(--line)}
+.crumbs{font-size:.92rem;color:var(--muted);margin:1.2rem 0 0}
+.crumbs a{color:var(--muted)}
+.rel{margin-top:2rem}
+.wide .wrap{max-width:900px}
+</style>
+</head>
+<body class="">
+<div id="sitehead"></div>
+<div class="wrap"><main>
+<p class="crumbs"><a href="../problemas.html">Problemas comunes</a> › La primera capa no se pega a la cama</p>
+<article><span class="tag">Adherencia</span><h1>La primera capa no se pega a la cama</h1><p class="sym">La pieza se despega durante la impresión, la boquilla la arrastra o las líneas quedan separadas y redondas.</p><figure class="ph"><img src="../img/problemas/primera-capa.jpg" alt="La primera capa no se pega a la cama" onerror="this.closest('figure').remove()"></figure><h2>Por qué ocurre</h2><ul><li>La boquilla está demasiado lejos de la cama (desfase Z alto) o la cama está mal nivelada.</li><li>La superficie tiene grasa o polvo.</li><li>La cama está demasiado fría para ese material.</li><li>La primera capa se imprime demasiado rápido.</li></ul><h2>Cómo solucionarlo</h2><ol><li>Limpia la superficie con alcohol isopropílico; si es de PEI, lávala de vez en cuando con agua y jabón.</li><li>Nivela la cama con el hotend caliente y baja el eje Z hasta que la línea quede ligeramente aplastada.</li><li>Sube la temperatura de la cama 5 °C si el material lo permite.</li><li>Reduce la velocidad de la primera capa a unos 20–30 mm/s.</li><li>Añade un borde (brim) o una capa fina de adhesivo en barra.</li></ol><div class="tip">Imprime un cuadrado de una sola capa para ajustar el eje Z antes de lanzar una pieza larga.</div><section class="rel"><h2>Te puede interesar</h2><ul><li><a href="../articulos/como-nivelar-la-cama.html">Cómo nivelar la cama paso a paso</a></li><li><a href="pata-de-elefante.html">Base ensanchada (pata de elefante)</a></li><li><a href="esquinas-levantadas-warping.html">Las esquinas se levantan (warping)</a></li></ul></section><div class="nav"><a href="voladizos-caidos.html">Anterior: Voladizos caídos y bajos rugosos</a><a href="../problemas.html">Todos los problemas</a><a href="hilos-stringing.html">Siguiente: Hilos entre las partes de la pieza (stringing)</a></div></article>
+</main></div>
+<footer><div class="wrap"><p class="autor">Autor: <strong>Iraitz Lamana</strong></p><p>© 2026 Capa Uno. Todos los derechos reservados.</p></div></footer>
+<script>
+var LINKS={portada:'../index.html',guias:'../articulos.html',problemas:'../problemas.html',filamentos:'../filamentos.html',impresoras:'../impresoras.html',comparativa:'../comparativa.html'};
+(function(){
+var items=[['portada','Portada'],['guias','Guías'],['problemas','Problemas'],['filamentos','Filamentos'],['impresoras','Impresoras'],['comparativa','Comparativa']];
+var cur=document.documentElement.getAttribute('data-page');
+var nav=items.map(function(i){return '<a href="'+LINKS[i[0]]+'"'+(i[0]===cur?' aria-current="page"':'')+'>'+i[1]+'</a>'}).join('');
+document.getElementById('sitehead').innerHTML='<header class="sitehead"><div class="bar"><a class="logo" href="'+LINKS.portada+'"><i></i>Capa Uno</a><nav aria-label="Secciones">'+nav+'</nav></div><div class="stripe"></div></header>';
+document.querySelectorAll('[data-link]').forEach(function(a){a.href=LINKS[a.getAttribute('data-link')]+(a.getAttribute('data-hash')||'')});
+})();
+</script>
+<script src="../cookies.js" defer></script>
+</body>
+</html>

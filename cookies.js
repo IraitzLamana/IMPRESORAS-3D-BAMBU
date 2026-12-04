@@ -20,6 +20,7 @@
       document.cookie=n+'=; Max-Age=0; path=/; domain='+location.hostname;
     });
   }
+  var POL=(document.currentScript&&document.currentScript.src)?document.currentScript.src.replace(/cookies\.js.*$/,'politica-cookies.html'):'politica-cookies.html';
   function close(){var b=document.getElementById('cc-banner');if(b)b.remove()}
   function set(v){put(v);if(v==='si')loadGA();else clearGA();close()}
   function banner(){
@@ -31,7 +32,7 @@
     +'#cc-banner button:focus-visible,#cc-banner a:focus-visible{outline:3px solid #F5C518;outline-offset:3px}';
     document.head.appendChild(st);
     var d=document.createElement('div');d.id='cc-banner';d.setAttribute('role','dialog');d.setAttribute('aria-label','Aviso de cookies');
-    d.innerHTML='<p>Uso cookies de Google Analytics para saber cuántas personas visitan la web y qué páginas leen. Solo se activan si las aceptas. <a href="politica-cookies.html">Más información</a></p><div><button id="cc-no" type="button">Rechazar</button><button id="cc-si" type="button">Aceptar</button></div>';
+    d.innerHTML='<p>Uso cookies de Google Analytics para saber cuántas personas visitan la web y qué páginas leen. Solo se activan si las aceptas. <a href="'+POL+'">Más información</a></p><div><button id="cc-no" type="button">Rechazar</button><button id="cc-si" type="button">Aceptar</button></div>';
     document.body.appendChild(d);
     document.getElementById('cc-si').onclick=function(){set('si')};
     document.getElementById('cc-no').onclick=function(){set('no')};
